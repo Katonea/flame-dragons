@@ -16,6 +16,10 @@
       #fill { width: 100%; height: 100%; border-radius: 999px; background: linear-gradient(#ffe45c, #ffae14);
               transform: translateX(-100%); transition: transform .2s; }
       #title { position: absolute; left: 10%; width: 80%; top: 4%; }
+      /* company logo over the loading screen for 1.5 s; CSS only, so the download is not held up */
+      #splash { position: absolute; inset: 0; z-index: 1; background: #4a3479 url("splash.jpg") center / cover no-repeat;
+                pointer-events: none; animation: splash-out .3s 1.5s forwards; }
+      @keyframes splash-out { to { opacity: 0; visibility: hidden; } }
       #warning { position: fixed; left: 0; right: 0; top: 0; z-index: 2; display: none; font: 14px sans-serif; }
     </style>
   </head>
@@ -23,6 +27,7 @@
     <div id="stage">
       <canvas id="unity-canvas" tabindex="-1"></canvas>
       <div id="loading"><img id="title" src="title.png" alt="Pixel Duck"><div id="bar" role="progressbar" aria-label="불러오는 중"><div id="fill"></div></div></div>
+      <div id="splash" role="img" aria-label="Cozy Sparks"></div>
     </div>
     <div id="warning"></div>
     <script>
@@ -46,10 +51,10 @@
       var buildUrl = "Build";
       var config = {
         arguments: [],
-        dataUrl: buildUrl + "/PagesHooks2.data.unityweb",
-        frameworkUrl: buildUrl + "/PagesHooks2.framework.js.unityweb",
-        codeUrl: buildUrl + "/PagesHooks2.wasm.unityweb",
-        symbolsUrl: buildUrl + "/PagesHooks2.symbols.json.unityweb",
+        dataUrl: buildUrl + "/PagesPhone.data.br",
+        frameworkUrl: buildUrl + "/PagesPhone.framework.js.br",
+        codeUrl: buildUrl + "/PagesPhone.wasm.br",
+        symbolsUrl: buildUrl + "/PagesPhone.symbols.json.br",
         streamingAssetsUrl: "StreamingAssets",
         companyName: "DefaultCompany",
         productName: "FlameDragons",
@@ -58,7 +63,7 @@
       };
 
       var script = document.createElement("script");
-      script.src = buildUrl + "/PagesHooks2.loader.js";
+      script.src = buildUrl + "/PagesPhone.loader.js";
       script.onload = function () {
         createUnityInstance(canvas, config, function (progress) {
           document.querySelector("#fill").style.transform = "translateX(" + (100 * progress - 100) + "%)";
