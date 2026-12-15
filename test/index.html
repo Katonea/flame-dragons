@@ -51,10 +51,10 @@
       var buildUrl = "Build";
       var config = {
         arguments: [],
-        dataUrl: buildUrl + "/PagesPhone6.data.unityweb",
-        frameworkUrl: buildUrl + "/PagesPhone6.framework.js.unityweb",
-        codeUrl: buildUrl + "/PagesPhone6.wasm.unityweb",
-        symbolsUrl: buildUrl + "/PagesPhone6.symbols.json.unityweb",
+        dataUrl: buildUrl + "/PagesPhone7.data.unityweb",
+        frameworkUrl: buildUrl + "/PagesPhone7.framework.js.unityweb",
+        codeUrl: buildUrl + "/PagesPhone7.wasm.unityweb",
+        symbolsUrl: buildUrl + "/PagesPhone7.symbols.json.unityweb",
         streamingAssetsUrl: "StreamingAssets",
         companyName: "DefaultCompany",
         productName: "FlameDragons",
@@ -63,7 +63,7 @@
       };
 
       var script = document.createElement("script");
-      script.src = buildUrl + "/PagesPhone6.loader.js";
+      script.src = buildUrl + "/PagesPhone7.loader.js";
       script.onload = function () {
         createUnityInstance(canvas, config, function (progress) {
           document.querySelector("#fill").style.transform = "translateX(" + (100 * progress - 100) + "%)";
